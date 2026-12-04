@@ -1,26 +1,26 @@
 class Octopool < Formula
   desc "Org-authenticated GitHub read relay and gh-compatible cache shim"
   homepage "https://github.com/openclaw/octopool"
-  version "0.10.0"
+  version "0.10.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/octopool/releases/download/v0.10.0/octopool_0.10.0_darwin_arm64.tar.gz"
-      sha256 "2a67a975a3baf6a9bd2648c281d48569df943a491e3fe7b82033ff239b4def7f"
+      url "https://github.com/openclaw/octopool/releases/download/v0.10.1/octopool_0.10.1_darwin_arm64.tar.gz"
+      sha256 "4d6bff739040db2b8a7d109c3010a076a51fd0eef183604ccb8cfbce5a8961d1"
     else
-      url "https://github.com/openclaw/octopool/releases/download/v0.10.0/octopool_0.10.0_darwin_amd64.tar.gz"
-      sha256 "e607be023c88003e6c6cec910a00e4829414968bb94747fa111b5dfa0e8c010a"
+      url "https://github.com/openclaw/octopool/releases/download/v0.10.1/octopool_0.10.1_darwin_amd64.tar.gz"
+      sha256 "dfba53c4ed15312540802ff007c55ccefccecd9b31cfdce405c40d45221a5ec7"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/openclaw/octopool/releases/download/v0.10.0/octopool_0.10.0_linux_arm64.tar.gz"
-      sha256 "fcdbcf1f94159878b427d5f65629a23030bf7b6f67a6df792013304bf7651a48"
+      url "https://github.com/openclaw/octopool/releases/download/v0.10.1/octopool_0.10.1_linux_arm64.tar.gz"
+      sha256 "478f01f139a5fd61c8b56b199d85b34b89c14da4111c581c838ec16a2e50ca8c"
     else
-      url "https://github.com/openclaw/octopool/releases/download/v0.10.0/octopool_0.10.0_linux_amd64.tar.gz"
-      sha256 "caf4708e7b57e72bd2427dfc8e6f870f2cedb22024fe1a32e855b4167976e822"
+      url "https://github.com/openclaw/octopool/releases/download/v0.10.1/octopool_0.10.1_linux_amd64.tar.gz"
+      sha256 "fca18d11ca7a12effbcc3394588e650046bd0f86ee35eb02211fb4730fb77c66"
     end
   end
 
