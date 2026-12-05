@@ -2,12 +2,12 @@ class Axorc < Formula
   desc "Inspect and automate macOS Accessibility from the shell"
   homepage "https://github.com/openclaw/AXorcist"
   url on_arch_conditional(
-    arm:   "https://github.com/openclaw/AXorcist/releases/download/v0.2.3/axorc-0.2.3-macos-arm64.zip",
-    intel: "https://github.com/openclaw/AXorcist/releases/download/v0.2.3/axorc-0.2.3-macos-x86_64.zip",
+    arm:   "https://github.com/openclaw/AXorcist/releases/download/v0.2.4/axorc-0.2.4-macos-arm64.zip",
+    intel: "https://github.com/openclaw/AXorcist/releases/download/v0.2.4/axorc-0.2.4-macos-x86_64.zip",
   )
   sha256 on_arch_conditional(
-    arm:   "961312fea6a92f63979467b1b49da593537b5e9a9d44fcee298045d7ccdef276",
-    intel: "70040c25fc5f3475066b8484efec82af3a3db43e87cb5b4882c6785e53ce991c",
+    arm:   "2bcec26f461fd1dca652cbeaee8c6884bb16aedc43c8d22e78bea4c07248b1ae",
+    intel: "41e37584f358f314ce9821c73a70eab0b066ac1893d0a70069ce92f0cb166961",
   )
   license "MIT"
 
