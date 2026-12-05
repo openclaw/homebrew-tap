@@ -1,7 +1,7 @@
 class Wacli < Formula
   desc "WhatsApp CLI built on whatsmeow"
   homepage "https://github.com/openclaw/wacli"
-  version "0.26.1"
+  version "0.27.0"
   license "MIT"
   version_scheme 1
   head "https://github.com/openclaw/wacli.git", branch: "main"
@@ -10,24 +10,24 @@ class Wacli < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/wacli/releases/download/v0.26.1/wacli_0.26.1_darwin_arm64.tar.gz"
-      sha256 "20898523a70fb3ad992f8a20d786f70484bb53221df017cdafdcb7f7fc882d8f"
+      url "https://github.com/openclaw/wacli/releases/download/v0.27.0/wacli_0.27.0_darwin_arm64.tar.gz"
+      sha256 "d15b4fdc8013a60202ca6e90c34a3768639c14dbb4c282d7a84400d0322327b5"
     end
 
     if Hardware::CPU.intel?
-      url "https://github.com/openclaw/wacli/releases/download/v0.26.1/wacli_0.26.1_darwin_amd64.tar.gz"
-      sha256 "d5561a41534ec83be8bca611d1fcef12bbfb9967a3661dcc7d0328b929224a7d"
+      url "https://github.com/openclaw/wacli/releases/download/v0.27.0/wacli_0.27.0_darwin_amd64.tar.gz"
+      sha256 "a896dbd4c3e50c905732115f490a941debdd9258386f672547584a215e85fa9d"
     end
   end
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/openclaw/wacli/releases/download/v0.26.1/wacli_0.26.1_linux_arm64.tar.gz"
-      sha256 "9efe789b01e12462140089749d8b5ce0ad292521893f4166e13eca81f0acac4c"
+      url "https://github.com/openclaw/wacli/releases/download/v0.27.0/wacli_0.27.0_linux_arm64.tar.gz"
+      sha256 "09de1740d88423f0d9efee61511b12b36416597da427edb8e0c77b1b3cf8b590"
     end
 
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/openclaw/wacli/releases/download/v0.26.1/wacli_0.26.1_linux_amd64.tar.gz"
-      sha256 "515405c5a33c7f651a368484740db662736f50c275be5a0504fb0a84dce47013"
+      url "https://github.com/openclaw/wacli/releases/download/v0.27.0/wacli_0.27.0_linux_amd64.tar.gz"
+      sha256 "5ef2b0553c590454acc233fb0cfcd58fb712ece4ed33186ae341d69db877302c"
     end
   end
 
