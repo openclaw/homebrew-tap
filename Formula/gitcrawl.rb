@@ -1,28 +1,28 @@
 class Gitcrawl < Formula
   desc "Local GitHub issue and PR archive, search, and clustering"
   homepage "https://github.com/openclaw/gitcrawl"
-  version "0.20.0"
+  version "0.21.0"
   license "MIT"
 
   head "https://github.com/openclaw/gitcrawl.git", branch: "main"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/gitcrawl/releases/download/v0.20.0/gitcrawl_0.20.0_darwin_arm64.tar.gz"
-      sha256 "22eb2993f726da0b482fa7fef8f24998c18c818da4aae28d39313eb3d25f0672"
+      url "https://github.com/openclaw/gitcrawl/releases/download/v0.21.0/gitcrawl_0.21.0_darwin_arm64.tar.gz"
+      sha256 "8941a43c82bf1632e3edfd51c67c1cb41fe96695552dc07897d1ca819d04c61c"
     else
-      url "https://github.com/openclaw/gitcrawl/releases/download/v0.20.0/gitcrawl_0.20.0_darwin_amd64.tar.gz"
-      sha256 "65a92b04c8fab63feaee2361f2c503b19a96990255e92216a84fc74bd1c2c495"
+      url "https://github.com/openclaw/gitcrawl/releases/download/v0.21.0/gitcrawl_0.21.0_darwin_amd64.tar.gz"
+      sha256 "5c6c2c052019d426cfc0a634b1ee2d48464021eb1b4ef9c97febee038374c738"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/gitcrawl/releases/download/v0.20.0/gitcrawl_0.20.0_linux_arm64.tar.gz"
-      sha256 "3e5c850de8692dcfb5f4b6cb16090b9467d1171c6d59497be9fb7762f90dcf3c"
+      url "https://github.com/openclaw/gitcrawl/releases/download/v0.21.0/gitcrawl_0.21.0_linux_arm64.tar.gz"
+      sha256 "ba6c34c4acfb6f4464d04b249526e9954f104289235d17361cc9ae3b2cce82cc"
     else
-      url "https://github.com/openclaw/gitcrawl/releases/download/v0.20.0/gitcrawl_0.20.0_linux_amd64.tar.gz"
-      sha256 "f9d0b3fe60e2a5eafb3e43ef8b365b5566208449fed1f3b6e01660f6b36f85c1"
+      url "https://github.com/openclaw/gitcrawl/releases/download/v0.21.0/gitcrawl_0.21.0_linux_amd64.tar.gz"
+      sha256 "499d8638c2a519a30067c96bbd0c93b9ae744e60f914981696663899f9964a34"
     end
   end
 
