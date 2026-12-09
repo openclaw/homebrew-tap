@@ -200,11 +200,13 @@ class WorkflowSecurityTest(unittest.TestCase):
             self.assertIn("queue: max", source)
             self.assertLess(source.index("Preserve pending publication"), source.index("Publish validated update"))
         gate = (ROOT / ".github/workflows/publication-source-current.yml").read_text()
-        self.assertIn("pull_request_target:", gate)
+        self.assertIn("  workflow_run:", gate)
+        self.assertIn("workflows: [CI]", gate)
+        self.assertNotIn("  pull_request:", gate)
+        self.assertNotIn("pull_request_target:", gate)
         self.assertIn("ref: ${{ github.workflow_sha }}", gate)
-        self.assertIn("branches: [main]", gate)
-        self.assertIn("ready_for_review, edited]", gate)
-        self.assertNotIn("pull_request.head", gate)
+        self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", gate)
+        self.assertIn("types: [completed]", gate)
         self.assertIn("statuses: write", gate)
 
     def test_crabbox_workflow_assets_reach_commit_or_noop_and_fail_closed(self) -> None:
