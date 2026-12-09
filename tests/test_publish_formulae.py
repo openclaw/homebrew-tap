@@ -243,15 +243,33 @@ class PublicationTest(unittest.TestCase):
         self.assertNotEqual(git("rev-parse", "HEAD"), expected)
 
     def test_ordinary_gate_posts_neutral_admission(self):
-        self.server.pr = {"number": 1, "state": "open", "head": {"ref": "fix/example", "sha": self.base}, "base": {"ref": "main", "repo": {"full_name": self.server.repository}}}
-        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "pull_request": {"number": 1, "head": {"sha": self.base}}})
+        self.server.pr = {"number": 1, "state": "open", "head": {"ref": "fix/example", "sha": self.base, "repo": {"full_name": self.server.repository}}, "base": {"ref": "main", "repo": {"full_name": self.server.repository}}}
+        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": "pull_request", "head_repository": {"full_name": self.server.repository}, "head_sha": self.base, "pull_requests": [{"number": 1}]}})
         self.assertEqual(self.server.statuses[-1]["state"], "success")
 
-    def test_reserved_fork_gate_posts_only_neutral_admission(self):
+    def test_reserved_fork_gate_writes_no_status(self):
         self.server.pr = {"number": 1, "state": "open", "head": {"ref": publisher.PREFIX + "update/test", "sha": self.base, "repo": {"full_name": "other/tap"}}, "base": {"ref": "main", "repo": {"full_name": self.server.repository}}}
-        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "pull_request": {"number": 1, "head": {"sha": self.base}}})
-        self.assertEqual(self.server.statuses[-1]["state"], "success")
-        self.assertEqual(self.server.statuses[-1]["description"], "Pull request metadata admitted")
+        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": "pull_request", "head_repository": {"full_name": self.server.repository}, "head_sha": self.base, "pull_requests": [{"number": 1}]}})
+        self.assertEqual(self.server.statuses, [])
+
+    def test_deleted_head_repository_writes_no_status(self):
+        self.server.pr = {"number": 1, "state": "open", "head": {"sha": self.base, "repo": None}, "base": {"ref": "main", "repo": {"full_name": self.server.repository}}}
+        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": "pull_request", "head_repository": {"full_name": self.server.repository}, "head_sha": self.base, "pull_requests": [{"number": 1}]}})
+        self.assertEqual(self.server.statuses, [])
+
+    def test_wrong_base_repository_writes_no_status(self):
+        self.server.pr = {"number": 1, "state": "open", "head": {"sha": self.base, "repo": {"full_name": self.server.repository}}, "base": {"ref": "main", "repo": {"full_name": "other/tap"}}}
+        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": "pull_request", "head_repository": {"full_name": self.server.repository}, "head_sha": self.base, "pull_requests": [{"number": 1}]}})
+        self.assertEqual(self.server.statuses, [])
+
+    def test_unassociated_run_writes_no_status(self):
+        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": "pull_request", "head_repository": {"full_name": self.server.repository}, "head_sha": self.base, "pull_requests": []}})
+        self.assertEqual(self.server.statuses, [])
+
+    def test_non_pr_or_fork_run_writes_no_status(self):
+        for event, repository in [("push", self.server.repository), ("pull_request", "other/tap")]:
+            publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": event, "head_repository": {"full_name": repository}, "head_sha": self.base, "pull_requests": [{"number": 1}]}})
+        self.assertEqual(self.server.statuses, [])
 
     def test_no_rewind_protection_is_required(self):
         self.server.no_rewind = False
@@ -268,17 +286,17 @@ class PublicationTest(unittest.TestCase):
 
     def test_changed_event_head_never_receives_success(self):
         self.server.pr = {"number": 1, "state": "open", "head": {"ref": "fix/example", "sha": "a" * 40}, "base": {"ref": "main", "repo": {"full_name": self.server.repository}}}
-        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "pull_request": {"number": 1, "head": {"sha": self.base}}})
+        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": "pull_request", "head_repository": {"full_name": self.server.repository}, "head_sha": self.base, "pull_requests": [{"number": 1}]}})
         self.assertEqual(self.server.statuses, [])
 
     def test_closed_event_writes_no_status(self):
-        self.server.pr = {"number": 1, "state": "closed", "head": {"ref": "fix/example", "sha": self.base}, "base": {"ref": "main", "repo": {"full_name": self.server.repository}}}
-        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "pull_request": {"number": 1, "head": {"sha": self.base}}})
+        self.server.pr = {"number": 1, "state": "closed", "head": {"ref": "fix/example", "sha": self.base, "repo": {"full_name": self.server.repository}}, "base": {"ref": "main", "repo": {"full_name": self.server.repository}}}
+        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": "pull_request", "head_repository": {"full_name": self.server.repository}, "head_sha": self.base, "pull_requests": [{"number": 1}]}})
         self.assertEqual(self.server.statuses, [])
 
     def test_retargeted_event_writes_no_status(self):
-        self.server.pr = {"number": 1, "state": "open", "head": {"ref": "fix/example", "sha": self.base}, "base": {"ref": "other", "repo": {"full_name": self.server.repository}}}
-        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "pull_request": {"number": 1, "head": {"sha": self.base}}})
+        self.server.pr = {"number": 1, "state": "open", "head": {"ref": "fix/example", "sha": self.base, "repo": {"full_name": self.server.repository}}, "base": {"ref": "other", "repo": {"full_name": self.server.repository}}}
+        publisher.gate(self.server, {"repository": {"default_branch": "main"}, "workflow_run": {"event": "pull_request", "head_repository": {"full_name": self.server.repository}, "head_sha": self.base, "pull_requests": [{"number": 1}]}})
         self.assertEqual(self.server.statuses, [])
 
     def test_redacted_bypass_metadata_does_not_require_admin(self):

@@ -221,9 +221,18 @@ Automatic merging requires an active, bypass-free strict status rule for
 with rule access must verify the bypass-free activation. Runtime metadata checks reject
 exposed bypasses; omitted bypass metadata is GitHub redaction, not proof of its absence.
 The workflow does not request administration permission. The trusted
-`pull_request_target` gate uses pinned workflow code and checks only that the PR is
-open, targets this repository and main, and still has the event head. It never runs
-candidate code. Valid events receive a neutral, commit-wide admission status; obsolete
+`workflow_run` gate follows completed `CI` pull-request runs, checking out its
+own pinned default-branch workflow SHA with persisted credentials disabled.
+Neither its workflow nor its Python code comes from the candidate. GitHub's run
+metadata supplies the PR number and head SHA; no candidate artifacts are read.
+The live PR must still be open, have its head and base in this repository, target
+main, and have the run's head SHA. CI's conclusion does not affect this metadata
+admission. Fork PRs receive no admission status: a maintainer must review and
+re-push their commits to a branch in this repository and open a same-repository
+PR. Re-run `CI` on its current head to retry admission; an obsolete run never
+admits a newer head. The gate must already exist on the default branch before
+GitHub delivers `workflow_run`, so its initial installation needs an operator to
+resolve the existing required-status bootstrap outside this workflow. Valid events receive a neutral, commit-wide admission status; obsolete
 events write no status. The publisher alone validates its payload, source base and
 provenance, then posts the same status before normal merging. Missing or
 inaccessible rules leave a visible PR and fail publication. Pull-request CI created

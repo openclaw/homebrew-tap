@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Update CrawlBar to 0.6.1 with verified Apple Silicon and Intel release archives.
+
+- Trust the checked-out CrawlBar formula on disposable Homebrew 7 smoke runners before auditing and installing it.
+
+- Restore publication admission after pull-request CI using a trusted default-branch workflow, leaving fork admission to maintainer re-pushes.
+
 - Publish validated formula updates through immutable pull requests with strict source freshness and verified-handoff receipts.
 
 - Retain the platform timeout for CodeQL instead of imposing a shorter scan budget.
