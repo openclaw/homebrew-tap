@@ -139,22 +139,24 @@ def status(github: GitHub, head: str, state: str, description: str) -> None:
 
 def gate(github: GitHub, event: dict) -> None:
     default = event["repository"]["default_branch"]
-    expected = event["pull_request"]
-
-    def current_pr():
+    workflow = event.get("workflow_run", {})
+    if (workflow.get("event") != "pull_request"
+            or (workflow.get("head_repository") or {}).get("full_name") != github.repository):
+        print("Not a same-repository pull request run; no status written")
+        return
+    # Use GitHub's run metadata, never an artifact produced by candidate code.
+    for expected in workflow.get("pull_requests", []):
         pr = github.api(f"pulls/{expected['number']}")
         if (default != "main" or pr["state"] != "open" or pr["base"]["ref"] != default
                 or pr["base"]["repo"]["full_name"] != github.repository
-                or pr["head"]["sha"] != expected["head"]["sha"]):
-            return None
-        return pr
-
-    if current_pr() is None:
-        print("Obsolete pull request event; no status written")
+                or (pr["head"].get("repo") or {}).get("full_name") != github.repository
+                or pr["head"]["sha"] != workflow.get("head_sha")):
+            continue
+        # Commit-wide admission is neutral; the publisher alone validates payload
+        # and provenance. A failed CI run still gets metadata admission.
+        status(github, pr["head"]["sha"], "success", "Pull request metadata admitted")
         return
-    # This is a commit-wide admission status. Only the publisher owns payload
-    # and provenance validation; another PR at this SHA cannot negate it.
-    status(github, expected["head"]["sha"], "success", "Pull request metadata admitted")
+    print("Obsolete or unassociated pull request run; no status written")
 
 
 def verify_tag() -> None:
