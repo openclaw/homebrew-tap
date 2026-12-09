@@ -8,23 +8,23 @@ class Crabbox < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/openclaw/crabbox/releases/download/v0.84.0/crabbox_0.84.0_darwin_amd64.tar.gz"
-      sha256 "148721bc76eca176c4a98797d988596856b59d36c2a6ae0a06eb6b26427a9449"
+      url "https://github.com/openclaw/crabbox/releases/download/v0.85.0/crabbox_0.85.0_darwin_amd64.tar.gz"
+      sha256 "4faa840bd009ce378983ce9ec246660b4205372cfcb84f833e7bc20e58b995e5"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/crabbox/releases/download/v0.84.0/crabbox_0.84.0_darwin_arm64.tar.gz"
-      sha256 "e79ebf77f2c7267a918fc238e67d9bcf5fc1d8a5ab72d677ccc8228cde430986"
+      url "https://github.com/openclaw/crabbox/releases/download/v0.85.0/crabbox_0.85.0_darwin_arm64.tar.gz"
+      sha256 "feb322295733c322ef59bd2e161d5f2aa7086dd23954fa5faf445719da31341a"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/openclaw/crabbox/releases/download/v0.84.0/crabbox_0.84.0_linux_amd64.tar.gz"
-      sha256 "1f1ca73ad99bf0baa2abbd02edd8862a9ce7686d062402c3675fc7beed57fdbc"
+      url "https://github.com/openclaw/crabbox/releases/download/v0.85.0/crabbox_0.85.0_linux_amd64.tar.gz"
+      sha256 "14cfa0598740b19eb085f9c6c72afa9dd617d3ef6974fcfa5d21a222ed4206e8"
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/openclaw/crabbox/releases/download/v0.84.0/crabbox_0.84.0_linux_arm64.tar.gz"
-      sha256 "26a49799d0fd5100373ab163af5e55fba0a0b3df263b339104e272dbdad148f8"
+      url "https://github.com/openclaw/crabbox/releases/download/v0.85.0/crabbox_0.85.0_linux_arm64.tar.gz"
+      sha256 "46bc2857040aceed516ec230a264c543b44f73551e72a082bcb3c092bd306e77"
     end
   end
 
