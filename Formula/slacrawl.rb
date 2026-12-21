@@ -1,26 +1,26 @@
 class Slacrawl < Formula
   desc "Go-based CLI for mirroring Slack workspace data into local SQLite"
   homepage "https://github.com/openclaw/slacrawl"
-  version "0.12.0"
+  version "0.12.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/slacrawl/releases/download/v0.12.0/slacrawl_0.12.0_darwin_arm64.tar.gz"
-      sha256 "658dd616eeb391fd1800fa24abaac6e02844163bcafd089220123a704177a891"
+      url "https://github.com/openclaw/slacrawl/releases/download/v0.12.1/slacrawl_0.12.1_darwin_arm64.tar.gz"
+      sha256 "6a5682911b02e7d5e395524a4855485ca763d682bb10aa56bd481530fdb4e83d"
     else
-      url "https://github.com/openclaw/slacrawl/releases/download/v0.12.0/slacrawl_0.12.0_darwin_amd64.tar.gz"
-      sha256 "66b7747ed4c51e168f33ddcad953ff0cf0ef387f64edad821eca3b5fc955a60a"
+      url "https://github.com/openclaw/slacrawl/releases/download/v0.12.1/slacrawl_0.12.1_darwin_amd64.tar.gz"
+      sha256 "0c8b49fefa370db7ee7f8fce8f276a45d3790076ea4305e664888a19a58d9b13"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/openclaw/slacrawl/releases/download/v0.12.0/slacrawl_0.12.0_linux_arm64.tar.gz"
-      sha256 "0fb1fa51438c35e5e1a5a64458122e06202f8bdc716b6db4cb0f9d9d48e2f295"
+      url "https://github.com/openclaw/slacrawl/releases/download/v0.12.1/slacrawl_0.12.1_linux_arm64.tar.gz"
+      sha256 "9f339809d5eae9b73e04a3dbb6dbbb09f7e3c0761fb6edcbd2ae80c0973e048a"
     else
-      url "https://github.com/openclaw/slacrawl/releases/download/v0.12.0/slacrawl_0.12.0_linux_amd64.tar.gz"
-      sha256 "0a8f75d3a563ba4c0387d05f4ebd26cfb5d9c82f22f78968f5d69f0b4a28ecc1"
+      url "https://github.com/openclaw/slacrawl/releases/download/v0.12.1/slacrawl_0.12.1_linux_amd64.tar.gz"
+      sha256 "14f89b55f1a54f76cffbc0981193b90b9af9c6beed58ba933affccae90dfa4db"
     end
   end
 
