@@ -3,8 +3,8 @@ require "zlib"
 class OpenclawFacetime < Formula
   desc "Native FaceTime audio and call-control helpers for OpenClaw"
   homepage "https://github.com/openclaw/openclaw-facetime"
-  url "https://github.com/openclaw/openclaw-facetime/releases/download/v0.2.0/openclaw-facetime-macos-arm64.zip"
-  sha256 "95bdce80fa924f07815cdb3b53ce68640f2f3e4cfa3297c91a2c517b6878ef6f"
+  url "https://github.com/openclaw/openclaw-facetime/releases/download/v0.2.1/openclaw-facetime-macos-arm64.zip"
+  sha256 "5f79b1b1ed1c654ffa074e43163c9ad4d90af35c3a641270a9f23582685a9b2b"
   license "MIT"
 
   depends_on arch: :arm64
