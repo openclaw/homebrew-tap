@@ -324,7 +324,7 @@ def run_update(root: pathlib.Path, info: FormulaInfo, latest_tag: str, dry_run: 
 
 
 def formula_paths(root: pathlib.Path, selected: str | None) -> list[pathlib.Path]:
-    if selected:
+    if selected is not None:
         if not update_formula.TAP_TOKEN_PATTERN.fullmatch(selected):
             raise ValueError(f"invalid formula {selected!r}")
         path = root / "Formula" / f"{selected}.rb"
@@ -424,11 +424,11 @@ def reconcile(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--formula", help="Only reconcile this formula")
+    parser.add_argument("--formula", type=update_formula.nonblank, help="Only reconcile this formula")
     parser.add_argument("--dry-run", action="store_true", help="Verify and show updates without changing the checkout")
-    parser.add_argument("--root", type=pathlib.Path, default=pathlib.Path.cwd(), help=argparse.SUPPRESS)
+    parser.add_argument("--root", type=update_formula.nonblank, default=pathlib.Path.cwd(), help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
-    root = args.root.resolve()
+    root = pathlib.Path(args.root).resolve()
     try:
         summary = reconcile(root, args.formula, args.dry_run)
     except ValueError as error:

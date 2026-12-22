@@ -13,11 +13,9 @@ brew tap openclaw/tap
 ## Install Packages
 
 ```bash
-# formula
-brew install openclaw/tap/<name>
-
-# cask
-brew install --cask openclaw/tap/<name>
+# For example, after reviewing the OCM formula
+brew trust --formula openclaw/tap/ocm  # Homebrew 7
+brew install openclaw/tap/ocm
 ```
 
 ## Packages
@@ -40,6 +38,7 @@ brew install --cask openclaw/tap/<name>
 - `notcrawl` — Local-first Notion crawler into SQLite and normalized Markdown
 - `ocm` — Manage isolated OpenClaw environments, runtimes, and services
 - `octopool` — Org-authenticated GitHub read relay and gh-compatible cache shim
+- `openclaw-facetime` — Native FaceTime audio and call-control helpers for Apple Silicon
 - `peekaboo` — Capture macOS screenshots and automate the desktop
 - `slacrawl` — Go-based CLI for mirroring Slack workspace data into local SQLite
 - `telecrawl` — Telegram Desktop archive CLI with encrypted Git backups
@@ -50,13 +49,8 @@ brew install --cask openclaw/tap/<name>
 
 ```bash
 brew update
-brew upgrade
-
-brew uninstall <formula>
-brew uninstall --cask <cask>
-
-# casks only: remove user data
-brew uninstall --cask --zap openclaw/tap/<name>
+brew upgrade openclaw/tap/ocm
+brew uninstall openclaw/tap/ocm
 ```
 
 ## Notes
@@ -168,7 +162,9 @@ HOME and npm cache/config; it checks installed bytes, dependency versions, scann
 identity, help and version, then removes only that private installation. This is
 not a provider/model review or a Homebrew upgrade/uninstall qualification.
 It never downgrades, skips drafts and prereleases, and makes no commit when every formula is
-current. Manual reconciles default to dry-run and can target one formula. The reconciler reads public
+current. Manual reconciles default to dry-run. Enter one formula name or `*` for the whole tap.
+On the command line, omit `--formula` for the whole tap. An explicit blank `--formula` or
+`--root` is an error. Omit unused updater options instead of supplying blank values. The reconciler reads public
 release metadata and publishes PRs with this tap's own `GITHUB_TOKEN`; it needs no cross-repository token or
 other external credential. The dispatch path remains the preferred low-latency path.
 
@@ -182,8 +178,8 @@ CrawlBar formula updates also audit, install, and test the checked-out formula o
 
 Pull requests and updates to `main` run the automation tests and validate Ruby syntax
 and Homebrew style for every formula and cask. Superseded pull-request validation runs
-are canceled, while main-branch checks finish independently. They also load the checked-out
-tap on every Homebrew OS/architecture combination,
+are canceled, while main-branch checks finish independently. On disposable runners, CI verifies the local tap checkout matches the tested commit
+before trusting it and loading every formula on every Homebrew OS/architecture combination,
 including unsupported installation targets. Formulae must always define a URL; use an architecture
 requirement to reject unsupported installs rather than leaving platform metadata empty.
 

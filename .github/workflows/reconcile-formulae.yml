@@ -7,8 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       formula:
-        description: "Optional single formula to inspect"
-        required: false
+        description: "Formula name, or * to inspect all formulae"
+        default: "*"
+        required: true
         type: string
       dry_run:
         description: "Verify and report drift without committing"
@@ -60,7 +61,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           args=()
-          if [ -n "$FORMULA" ]; then
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$FORMULA" != "*" ]; then
             args+=(--formula "$FORMULA")
           fi
           if [ "$DRY_RUN" = "true" ]; then
