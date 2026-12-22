@@ -32,24 +32,24 @@ targets.each do |os, arch|
         end
         formula = klass.new("crabbox", path, :stable, tap: Tap.fetch("openclaw/tap"))
         formula.define_singleton_method(:bin) { destination }
-        failed = false
-        begin
+        # Capture the expected diagnostic without emitting a GitHub Actions error annotation.
+        formula.define_singleton_method(:odie) { |message| throw :install_error, message }
+        failure = catch(:install_error) do
           Dir.chdir(source) { formula.install }
-        rescue SystemExit => e
-          raise if e.success?
-
-          failed = true
+          nil
         end
         native_members = members & companions
         if native_members.empty? || native_members == companions
-          raise "Unexpected failure for #{os}/#{arch}/#{name}" if failed
+          raise "Unexpected failure for #{os}/#{arch}/#{name}: #{failure}" if failure
 
           actual = destination.glob("**/*").select(&:file?).to_h do |file|
             [file.relative_path_from(destination).to_s, file.read]
           end
           raise "Installed contents differ for #{os}/#{arch}/#{name}" if actual != expected
         else
-          raise "Partial bundle accepted for #{os}/#{arch}/#{name}" unless failed
+          if failure != "Incomplete native JJ companion bundle"
+            raise "Expected partial bundle rejection for #{os}/#{arch}/#{name}, got #{failure.inspect}"
+          end
           raise "Partial installation occurred" if destination.exist?
         end
         puts "PASS Crabbox install #{os}/#{arch}/#{name}"

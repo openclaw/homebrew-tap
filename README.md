@@ -178,8 +178,8 @@ CrawlBar formula updates also audit, install, and test the checked-out formula o
 
 Pull requests and updates to `main` run the automation tests and validate Ruby syntax
 and Homebrew style for every formula and cask. Superseded pull-request validation runs
-are canceled, while main-branch checks finish independently. They also load the checked-out
-tap on every Homebrew OS/architecture combination,
+are canceled, while main-branch checks finish independently. On disposable runners, CI verifies the local tap checkout matches the tested commit
+before trusting it and loading every formula on every Homebrew OS/architecture combination,
 including unsupported installation targets. Formulae must always define a URL; use an architecture
 requirement to reject unsupported installs rather than leaving platform metadata empty.
 

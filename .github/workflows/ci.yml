@@ -48,6 +48,10 @@ jobs:
       - name: Validate tap on every Homebrew platform
         run: |
           brew tap --custom-remote openclaw/tap "$GITHUB_WORKSPACE"
+          test "$(git -C "$(brew --repository openclaw/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          if brew trust --help >/dev/null 2>&1; then
+            brew trust --tap openclaw/tap
+          fi
           brew readall --os=all --arch=all openclaw/tap
           brew ruby tests/test_ocm_platforms.rb
           brew ruby tests/test_crabbox_install.rb
