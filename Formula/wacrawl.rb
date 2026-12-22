@@ -1,26 +1,26 @@
 class Wacrawl < Formula
   desc "Read-only WhatsApp Desktop archive CLI"
   homepage "https://github.com/openclaw/wacrawl"
-  version "0.5.4"
+  version "0.5.5"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_darwin_arm64.tar.gz"
-      sha256 "234d333b048d7acef4d85f45a6fad7be0e4f5989509098444314329f3bedec9b"
+      url "https://github.com/openclaw/wacrawl/releases/download/v0.5.5/wacrawl_0.5.5_darwin_arm64.tar.gz"
+      sha256 "37cc1ea956e778ed5272036cc957f7483b5a4b2e98c392cac1d5d4185104db94"
     else
-      url "https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_darwin_amd64.tar.gz"
-      sha256 "43833774129f7ceaefb28a3da19f696fb97262c1c8c62d4f6cc0c312fbe3890d"
+      url "https://github.com/openclaw/wacrawl/releases/download/v0.5.5/wacrawl_0.5.5_darwin_amd64.tar.gz"
+      sha256 "0900c63359ae550d39b40e4afbcd69c170e983c936444eafec42963aea769ad0"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_linux_arm64.tar.gz"
-      sha256 "9f7b6d3be76b64bbb57da0460814b86ee181e8fe1015ab8c8ad0cda65834a6ba"
+      url "https://github.com/openclaw/wacrawl/releases/download/v0.5.5/wacrawl_0.5.5_linux_arm64.tar.gz"
+      sha256 "620d91a198b53f38a1301e6b2bf6d7ffc99d969538abc938caa0e632e766567b"
     else
-      url "https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_linux_amd64.tar.gz"
-      sha256 "d98957c5ad79655d805cccc1908415f21390fb6adceade06b11437d3447b4fb4"
+      url "https://github.com/openclaw/wacrawl/releases/download/v0.5.5/wacrawl_0.5.5_linux_amd64.tar.gz"
+      sha256 "fb63525c67678a27a59c8b41bed471a4a5b2f7934eb66609c37aaf7900122540"
     end
   end
 
