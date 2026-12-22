@@ -5,21 +5,21 @@ class Notcrawl < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/notcrawl/releases/download/v0.7.1/notcrawl_0.7.1_darwin_arm64.tar.gz"
-      sha256 "2b6517deefb5ad531d42b7cfa0eef1cd23529401c4ac423835a9614f36d24019"
+      url "https://github.com/openclaw/notcrawl/releases/download/v0.7.2/notcrawl_0.7.2_darwin_arm64.tar.gz"
+      sha256 "93c4ca55b9c2965363796cac980fe0638132f40ec5c1270be20aee2b54e97586"
     else
-      url "https://github.com/openclaw/notcrawl/releases/download/v0.7.1/notcrawl_0.7.1_darwin_amd64.tar.gz"
-      sha256 "0b6f9d700c51abf3625ff17873caaf06952396a1a8dfb3b4500f5cf7dc9e0b2c"
+      url "https://github.com/openclaw/notcrawl/releases/download/v0.7.2/notcrawl_0.7.2_darwin_amd64.tar.gz"
+      sha256 "b9366fb432582d264846195a6c57f3ae8e07ea95fb9c172015204132bf84f1cc"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/openclaw/notcrawl/releases/download/v0.7.1/notcrawl_0.7.1_linux_arm64.tar.gz"
-      sha256 "793dcea822394fa1ae61587831c9bd32a3027021c66a49cccf9e9d949b5d1c0c"
+      url "https://github.com/openclaw/notcrawl/releases/download/v0.7.2/notcrawl_0.7.2_linux_arm64.tar.gz"
+      sha256 "957f08160a293db246ffae7e64582bf798f01a4e914217365fc5effb270a877b"
     else
-      url "https://github.com/openclaw/notcrawl/releases/download/v0.7.1/notcrawl_0.7.1_linux_amd64.tar.gz"
-      sha256 "63d6fa912f52ffeff678095b608e7ce149d7703a74d8bbfaa99c54bf0eb05cb3"
+      url "https://github.com/openclaw/notcrawl/releases/download/v0.7.2/notcrawl_0.7.2_linux_amd64.tar.gz"
+      sha256 "3fa50997f584fce428f8c2fe18c6ca8c649970ad9d7dae15ec1fea463bc39fd8"
     end
   end
 
