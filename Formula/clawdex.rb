@@ -1,26 +1,26 @@
 class Clawdex < Formula
   desc "Local-first address book backed by Markdown"
   homepage "https://github.com/openclaw/clawdex"
-  version "0.5.0"
+  version "0.5.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/clawdex/releases/download/v0.5.0/clawdex_0.5.0_darwin_arm64.tar.gz"
-      sha256 "cae8edff5c15ecb40300193506670644f9f315af82ee29c0273ca6874547ee36"
+      url "https://github.com/openclaw/clawdex/releases/download/v0.5.1/clawdex_0.5.1_darwin_arm64.tar.gz"
+      sha256 "0c837958777ef3b35d472c77a191fc94088ed45d3fba49ee2a9b57e9c8900aa7"
     else
-      url "https://github.com/openclaw/clawdex/releases/download/v0.5.0/clawdex_0.5.0_darwin_amd64.tar.gz"
-      sha256 "3d5bdf8fa5bcc23ba1a1f7e84b8982eee58b62e0430a571bd4cc79988d442b28"
+      url "https://github.com/openclaw/clawdex/releases/download/v0.5.1/clawdex_0.5.1_darwin_amd64.tar.gz"
+      sha256 "bfda2ed6edf18da752b3f451acc5725968e6427aacd552d8016a4b06c97c7e6d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/clawdex/releases/download/v0.5.0/clawdex_0.5.0_linux_arm64.tar.gz"
-      sha256 "db835f20aa85f8f15d77927fd4f4e17a0af3b8e4b3b1af62c76f0ecc9ebac111"
+      url "https://github.com/openclaw/clawdex/releases/download/v0.5.1/clawdex_0.5.1_linux_arm64.tar.gz"
+      sha256 "7d522e859a10df7408d083b9f5d8ac2d6da9d8be52f1fcf8d27703d67391fbe0"
     else
-      url "https://github.com/openclaw/clawdex/releases/download/v0.5.0/clawdex_0.5.0_linux_amd64.tar.gz"
-      sha256 "6efce3e89c8c25d8d1ceb92ca4f3fe14ca11b566937c17fa818a9e5a3e71d585"
+      url "https://github.com/openclaw/clawdex/releases/download/v0.5.1/clawdex_0.5.1_linux_amd64.tar.gz"
+      sha256 "3b42706180db912e0ecac6e8e778b3fc6ee7bef6cdd6ab1c1c0e117314f1b202"
     end
   end
 
