@@ -1,26 +1,26 @@
 class Discrawl < Formula
   desc "Mirror Discord into SQLite and search server history locally"
   homepage "https://github.com/openclaw/discrawl"
-  version "0.25.1"
+  version "0.25.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/discrawl/releases/download/v0.25.1/discrawl_0.25.1_darwin_arm64.tar.gz"
-      sha256 "5f519a63d275cf776e672a4c243b82fc5c668c40834853fdcff64a5cbafa9b1c"
+      url "https://github.com/openclaw/discrawl/releases/download/v0.25.2/discrawl_0.25.2_darwin_arm64.tar.gz"
+      sha256 "e8f90966cce5835d12eaab0a3f3685de2c4710d097c697acd0e0ff64c7895382"
     else
-      url "https://github.com/openclaw/discrawl/releases/download/v0.25.1/discrawl_0.25.1_darwin_amd64.tar.gz"
-      sha256 "578a7d27c71f665af4416e728ce036764abed5e12b1b5fd45d0696f54e991897"
+      url "https://github.com/openclaw/discrawl/releases/download/v0.25.2/discrawl_0.25.2_darwin_amd64.tar.gz"
+      sha256 "0c158f2c90a1ca4f5fe9455d6f52b7b3cdd33e5c850a501b512245eda52ce62b"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/openclaw/discrawl/releases/download/v0.25.1/discrawl_0.25.1_linux_arm64.tar.gz"
-      sha256 "c2a40b37e554471af66013a943edce0376efd3c8cd05ceffde06b7716c505a6f"
+      url "https://github.com/openclaw/discrawl/releases/download/v0.25.2/discrawl_0.25.2_linux_arm64.tar.gz"
+      sha256 "026ca46e35a4f8aaf7504b0c5c54c5e47b33ffd6739eb4c71a37a0eea6a9f710"
     else
-      url "https://github.com/openclaw/discrawl/releases/download/v0.25.1/discrawl_0.25.1_linux_amd64.tar.gz"
-      sha256 "45cb6b865d5cbe4c04fb7fc31a48a21cd157781dea6514ed57c504b4393c7fb1"
+      url "https://github.com/openclaw/discrawl/releases/download/v0.25.2/discrawl_0.25.2_linux_amd64.tar.gz"
+      sha256 "2eb7785fc57bc43c7a91af8d7cab26665beb15690400630ed00a7483f3d19b06"
     end
   end
 
