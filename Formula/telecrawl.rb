@@ -1,26 +1,26 @@
 class Telecrawl < Formula
   desc "Telegram Desktop archive CLI with encrypted Git backups"
   homepage "https://github.com/openclaw/telecrawl"
-  version "0.8.1"
+  version "0.8.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/telecrawl/releases/download/v0.8.1/telecrawl_0.8.1_darwin_arm64.tar.gz"
-      sha256 "2ee493e1a6747021093cf2e4cbe60982bcd757c3c0ea947118d92d1851241630"
+      url "https://github.com/openclaw/telecrawl/releases/download/v0.8.2/telecrawl_0.8.2_darwin_arm64.tar.gz"
+      sha256 "8eb9742cee6094c05d38c134ac06b6e598fb7e490296d2197bdb1fc0e5c9cbcc"
     else
-      url "https://github.com/openclaw/telecrawl/releases/download/v0.8.1/telecrawl_0.8.1_darwin_amd64.tar.gz"
-      sha256 "e392deb991b0119b7f914d768eb5241522afe75577b3e116d0395a5ca4633e1b"
+      url "https://github.com/openclaw/telecrawl/releases/download/v0.8.2/telecrawl_0.8.2_darwin_amd64.tar.gz"
+      sha256 "f8fd5346a99fa731effff6bc84eeb5c330c9500388704009663c058504a725ca"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/telecrawl/releases/download/v0.8.1/telecrawl_0.8.1_linux_arm64.tar.gz"
-      sha256 "b626223eb8406ba8a989b54abb455308afa3a4a6dd583828e949be2986e36cf6"
+      url "https://github.com/openclaw/telecrawl/releases/download/v0.8.2/telecrawl_0.8.2_linux_arm64.tar.gz"
+      sha256 "3383d197675f72f37689cf4e369a62aa19581d36f9532f48bf8547caea20a898"
     else
-      url "https://github.com/openclaw/telecrawl/releases/download/v0.8.1/telecrawl_0.8.1_linux_amd64.tar.gz"
-      sha256 "cd4cd008cd87c04c6ec615271cd7f8d9a92238d979c2fe9196c2530af5528f9d"
+      url "https://github.com/openclaw/telecrawl/releases/download/v0.8.2/telecrawl_0.8.2_linux_amd64.tar.gz"
+      sha256 "e5ff2e515f2cac9182e8b0125e792b14415c983777a39face4bea90046760484"
     end
   end
 
