@@ -5,21 +5,21 @@ class Goplaces < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/goplaces/releases/download/v0.5.3/goplaces_0.5.3_darwin_arm64.tar.gz"
-      sha256 "a25d51628874df84fcdc01a3dae4d737418611368b44d5bb957a38b77196ec94"
+      url "https://github.com/openclaw/goplaces/releases/download/v0.5.4/goplaces_0.5.4_darwin_arm64.tar.gz"
+      sha256 "2bcda36db07593767c42bf9b17a1383289d64baaebb40a51e37730067d856390"
     else
-      url "https://github.com/openclaw/goplaces/releases/download/v0.5.3/goplaces_0.5.3_darwin_amd64.tar.gz"
-      sha256 "88146afd80d91a1c3200570df23c4d33453147d768f2b57118b3370d387dbbbf"
+      url "https://github.com/openclaw/goplaces/releases/download/v0.5.4/goplaces_0.5.4_darwin_amd64.tar.gz"
+      sha256 "d0ea98d706d147bf7afd8a999e73b29759df41711458b261ad6c332751288e9d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/goplaces/releases/download/v0.5.3/goplaces_0.5.3_linux_arm64.tar.gz"
-      sha256 "7d7b28772af8f5f54ac676de622065d36c22fea5dd387fb992b9a73b4c3d6775"
+      url "https://github.com/openclaw/goplaces/releases/download/v0.5.4/goplaces_0.5.4_linux_arm64.tar.gz"
+      sha256 "c8115dbfb72fcf4c6658b23deaa2391d0ede7e91d3f250e465ae2f546e312e8d"
     else
-      url "https://github.com/openclaw/goplaces/releases/download/v0.5.3/goplaces_0.5.3_linux_amd64.tar.gz"
-      sha256 "e35fa2651e99b6bd8e6ad05e6a2acda1e36b96b785dbc16e81ed5e57a039bb32"
+      url "https://github.com/openclaw/goplaces/releases/download/v0.5.4/goplaces_0.5.4_linux_amd64.tar.gz"
+      sha256 "b7bad50c3191a085723a63d06d8b66464197c0f5994c40d528e32462c2ad0ee6"
     end
   end
 
