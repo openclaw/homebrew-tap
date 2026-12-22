@@ -26,6 +26,9 @@ brew tap --custom-remote openclaw/tap "$GITHUB_WORKSPACE"
 tap="$(brew --repository openclaw/tap)"
 [[ "$(git -C "$tap" rev-parse HEAD)" == "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" ]]
 cmp "$GITHUB_WORKSPACE/Formula/ocm.rb" "$tap/Formula/ocm.rb"
+if brew trust --help >/dev/null 2>&1; then
+  brew trust --formula "$formula"
+fi
 brew install --formula "$formula"
 brew test "$formula"
 

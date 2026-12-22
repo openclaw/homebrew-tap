@@ -88,6 +88,24 @@ class WorkflowSecurityTest(unittest.TestCase):
         setup = named_step_run(text, "Setup Git")
         self.assertIn('git checkout -B "$DEFAULT_BRANCH" "$GITHUB_SHA"', setup)
 
+    def test_only_schedule_and_explicit_wildcard_omit_formula(self) -> None:
+        block = named_step_run(RECONCILE_WORKFLOW.read_text(), "Reconcile formulae")
+        for event, value, expected in (
+            ("schedule", "", []),
+            ("workflow_dispatch", "*", []),
+            ("workflow_dispatch", "", ["--formula", ""]),
+            ("workflow_dispatch", "  ", ["--formula", "  "]),
+            ("workflow_dispatch", "ocm", ["--formula", "ocm"]),
+        ):
+            with self.subTest(event=event, value=value):
+                result = subprocess.run(
+                    ["bash", "-ec", """python3() { shift; printf '%s\\n' "$@"; }
+""" + block],
+                    env={"GITHUB_EVENT_NAME": event, "FORMULA": value, "DRY_RUN": "true"},
+                    text=True, capture_output=True, check=True,
+                )
+                self.assertEqual(result.stdout.splitlines(), [*expected, "--dry-run"])
+
     def test_reconciler_is_bound_to_protected_default_branch_and_own_token(self) -> None:
         text = RECONCILE_WORKFLOW.read_text()
         self.assertIn("github.ref_protected == true", text)

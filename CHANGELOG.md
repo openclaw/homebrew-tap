@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reject blank reconciliation and update options before scanning or writing formulae. Use `*` for an all-formula manual dispatch.
+- Trust the checked-out OCM formula on disposable Homebrew 7 runners and document the per-formula trust step.
+
 - Use CodeQL Action 4.39.7 for the upstream fix to token redaction in debug artifacts.
 
 - Update CrawlBar to 0.6.1 with verified Apple Silicon and Intel release archives.

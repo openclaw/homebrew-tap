@@ -10,6 +10,7 @@ update a matching cask when a release publishes both CLI and app assets.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -66,6 +67,12 @@ def is_crabbox_formula(path: pathlib.Path) -> bool:
     return path.resolve() == crabbox.resolve() or (
         path.exists() and crabbox.exists() and path.samefile(crabbox)
     )
+
+
+def nonblank(value: str) -> str:
+    if not value.strip():
+        raise argparse.ArgumentTypeError("expected a nonblank value")
+    return value
 
 
 def validate_tap_token(value: str, description: str) -> str:
@@ -468,27 +475,28 @@ def write_formula_and_cask(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--formula", required=True, help="Formula name, e.g. wacli")
-    parser.add_argument(
+    add_input = functools.partial(parser.add_argument, type=nonblank)
+    add_input("--formula", required=True, help="Formula name, e.g. wacli")
+    add_input(
         "--formula-profile",
         help="Allowlisted tap-owned profile used to create or update a specialized formula",
     )
-    parser.add_argument("--tag", required=True, help="Release tag, e.g. v0.7.0")
-    parser.add_argument("--repository", required=True, help="Source repository, e.g. steipete/wacli")
-    parser.add_argument("--assets-json", help="Exact Darwin-pair or four-platform asset name/SHA-256 JSON")
-    parser.add_argument(
+    add_input("--tag", required=True, help="Release tag, e.g. v0.7.0")
+    add_input("--repository", required=True, help="Source repository, e.g. steipete/wacli")
+    add_input("--assets-json", help="Exact Darwin-pair or four-platform asset name/SHA-256 JSON")
+    add_input(
         "--description",
         help="Formula description used when creating a missing formula",
     )
-    parser.add_argument(
+    add_input(
         "--macos-artifact",
         help="macOS release artifact name. Defaults to <formula>-macos-universal.tar.gz",
     )
-    parser.add_argument(
+    add_input(
         "--linux-url",
         help="Linux source/archive URL. Defaults to the GitHub tag archive",
     )
-    parser.add_argument(
+    add_input(
         "--artifact-template",
         help=(
             "Release asset template for multi-architecture formulae. "
@@ -496,34 +504,34 @@ def main(argv: list[str] | None = None) -> int:
             "defaults to {formula}_{version}_{target}.tar.gz when the formula has per-target URLs."
         ),
     )
-    parser.add_argument(
+    add_input(
         "--artifact-url",
         help=(
             "Direct top-level artifact/source URL. Supports {formula}, {version}, and {tag}. "
             "Useful for npm tarballs and source archives."
         ),
     )
-    parser.add_argument(
+    add_input(
         "--target-aliases",
         help=(
             "Comma-separated canonical=artifact-target aliases for custom asset names, "
             "for example darwin_arm64=macos-arm64,linux_amd64=linux-x86_64."
         ),
     )
-    parser.add_argument("--darwin-amd64-sha256", help="Verified Darwin amd64 archive SHA-256")
-    parser.add_argument("--darwin-arm64-sha256", help="Verified Darwin arm64 archive SHA-256")
-    parser.add_argument("--linux-amd64-sha256", help="Verified Linux amd64 archive SHA-256")
-    parser.add_argument("--linux-arm64-sha256", help="Verified Linux arm64 archive SHA-256")
-    parser.add_argument("--source-tag-commit", help="Peeled commit of the verified annotated source tag")
-    parser.add_argument("--source-tag-object", help="Object ID of the verified annotated source tag")
-    parser.add_argument("--request-id", help="Unique caller-generated verified-handoff identifier")
+    add_input("--darwin-amd64-sha256", help="Verified Darwin amd64 archive SHA-256")
+    add_input("--darwin-arm64-sha256", help="Verified Darwin arm64 archive SHA-256")
+    add_input("--linux-amd64-sha256", help="Verified Linux amd64 archive SHA-256")
+    add_input("--linux-arm64-sha256", help="Verified Linux arm64 archive SHA-256")
+    add_input("--source-tag-commit", help="Peeled commit of the verified annotated source tag")
+    add_input("--source-tag-object", help="Object ID of the verified annotated source tag")
+    add_input("--request-id", help="Unique caller-generated verified-handoff identifier")
     parser.add_argument(
         "--verify-source-tag-only",
         action="store_true",
         help="Revalidate verified-hash source provenance without changing a formula",
     )
-    parser.add_argument("--cask", help="Optional cask name to update alongside the formula")
-    parser.add_argument(
+    add_input("--cask", help="Optional cask name to update alongside the formula")
+    add_input(
         "--cask-artifact",
         help=(
             "Release asset name for --cask. Supports {formula}, {version}, and {tag}; "
