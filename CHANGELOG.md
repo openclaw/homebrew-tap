@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use CodeQL Action 4.39.7 for the upstream fix to token redaction in debug artifacts.
+
 - Update CrawlBar to 0.6.1 with verified Apple Silicon and Intel release archives.
 
 - Trust the checked-out CrawlBar formula on disposable Homebrew 7 smoke runners before auditing and installing it.
