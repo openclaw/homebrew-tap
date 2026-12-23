@@ -2,12 +2,12 @@ class Peekaboo < Formula
   desc "Lightning-fast macOS screenshots & AI vision analysis"
   homepage "https://github.com/openclaw/Peekaboo"
   url on_arch_conditional(
-    arm:   "https://github.com/openclaw/Peekaboo/releases/download/v4.11.0/peekaboo-macos-arm64.tar.gz",
-    intel: "https://github.com/openclaw/Peekaboo/releases/download/v4.11.0/peekaboo-macos-x86_64.tar.gz",
+    arm:   "https://github.com/openclaw/Peekaboo/releases/download/v4.11.1/peekaboo-macos-arm64.tar.gz",
+    intel: "https://github.com/openclaw/Peekaboo/releases/download/v4.11.1/peekaboo-macos-x86_64.tar.gz",
   )
   sha256 on_arch_conditional(
-    arm:   "f1229f26f798050ca72ca6c1e39931c1a913e74e564fd90cd454d08d74902546",
-    intel: "82770804d85179bc3e5b8178f9443737e8c237d920185cbd3627a8879319f120",
+    arm:   "9f85be8ec2129f6c9bb7d1f2cd54f3023c4b7489731ea0051bd3976263ff7fe4",
+    intel: "b3eb5a674ae5ff7922aadb2e12f2e6027f481c811a92e394a4e729799fbed966",
   )
   license "MIT"
 
