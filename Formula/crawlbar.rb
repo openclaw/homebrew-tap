@@ -2,12 +2,12 @@ class Crawlbar < Formula
   desc "macOS menu bar control plane for local-first crawler CLIs"
   homepage "https://github.com/openclaw/crawlbar"
   url on_arch_conditional(
-    arm:   "https://github.com/openclaw/crawlbar/releases/download/v0.7.0/CrawlBar-v0.7.0-macos-arm64.zip",
-    intel: "https://github.com/openclaw/crawlbar/releases/download/v0.7.0/CrawlBar-v0.7.0-macos-x86_64.zip",
+    arm:   "https://github.com/openclaw/crawlbar/releases/download/v0.8.0/CrawlBar-v0.8.0-macos-arm64.zip",
+    intel: "https://github.com/openclaw/crawlbar/releases/download/v0.8.0/CrawlBar-v0.8.0-macos-x86_64.zip",
   )
   sha256 on_arch_conditional(
-    arm:   "de2bac43bc4975a68ff5200dc7086fad3ad99fa297ff38820ebbc5a8a828ffad",
-    intel: "92e7a4ad95e017612a3417ae6f76bdd94ca97737049043f201c980266fc017dc",
+    arm:   "025f2dc81b70d0f7f1f18bf499ced818d733bc088bbd4755ab8f4ae4d93b17fe",
+    intel: "8efd5e5aee17c5b732cdc398f9fb3eb1ba646954e000e49efff9c5d0d0d021f1",
   )
   license "MIT"
 
