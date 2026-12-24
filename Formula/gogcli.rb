@@ -1,26 +1,26 @@
 class Gogcli < Formula
   desc "Google CLI for Gmail, Calendar, Drive, Docs, Sheets, and more"
   homepage "https://github.com/openclaw/gogcli"
-  version "0.50.1"
+  version "0.51.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/gogcli/releases/download/v0.50.1/gogcli_0.50.1_darwin_arm64.tar.gz"
-      sha256 "4f4e8ca29978e28c654f5e17875c8c720406fd092e9e6df00c1e3a5711b46fb2"
+      url "https://github.com/openclaw/gogcli/releases/download/v0.51.0/gogcli_0.51.0_darwin_arm64.tar.gz"
+      sha256 "03b1a5806176fa12b0c7695594663f80a6d1ab6673ecac982b47235bb569bf29"
     else
-      url "https://github.com/openclaw/gogcli/releases/download/v0.50.1/gogcli_0.50.1_darwin_amd64.tar.gz"
-      sha256 "8610c2d7e31dc7264010c1870442ad0d0a10b6f4bc4e79c7c06c1408afe9ecb3"
+      url "https://github.com/openclaw/gogcli/releases/download/v0.51.0/gogcli_0.51.0_darwin_amd64.tar.gz"
+      sha256 "334c02d1a580f0db97444d1be499ca5281459d705ce4cc3edde5c9b8dc1cf2ba"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/openclaw/gogcli/releases/download/v0.50.1/gogcli_0.50.1_linux_arm64.tar.gz"
-      sha256 "158d497866baa8a915fda5266edc64c227260478e3eb6509f5c4d5ac81a16f83"
+      url "https://github.com/openclaw/gogcli/releases/download/v0.51.0/gogcli_0.51.0_linux_arm64.tar.gz"
+      sha256 "746d5f73952d3fd4a25ea4b058cde6c4337231476512e3b90dc4c13a29c0a7c9"
     else
-      url "https://github.com/openclaw/gogcli/releases/download/v0.50.1/gogcli_0.50.1_linux_amd64.tar.gz"
-      sha256 "cf1607e54111459a5c5724c6e4e23dcf90d741ef60040b4d34e49792a06c4308"
+      url "https://github.com/openclaw/gogcli/releases/download/v0.51.0/gogcli_0.51.0_linux_amd64.tar.gz"
+      sha256 "a4cef832a452d8f1c89499545da26f748bcf346614be06ff1a993983675353ef"
     end
   end
 
