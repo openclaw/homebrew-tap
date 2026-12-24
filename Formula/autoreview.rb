@@ -39,19 +39,20 @@ class Autoreview < Formula
                  shell_output("#{bin}/autoreview --version")
     assert_match "--dry-run", shell_output("#{bin}/autoreview --help")
 
-    # This metadata-only fixture refuses every real reviewer invocation.
+    # Claude dry-run probes CLI metadata. Reject every inference or tool call.
+    # Linux Codex dry-run re-executes its binary inside a real sandbox.
     (testpath/"engine").write <<~SH
       #!/bin/sh
-      test "$#" -eq 1 && test "$1" = --version || exit 99
-      printf '%s\n' 'codex-cli 0.163.0'
+      test "$#" -eq 1 || exit 99
+      case "$1" in
+        --version) echo '2.1.296 (Claude Code)' ;;
+        --help) echo '--safe-mode --setting-sources --strict-mcp-config --disallowedTools --tools' ;;
+        *) exit 99 ;;
+      esac
     SH
     chmod 0755, testpath/"engine"
-    (testpath/"codex-home").mkpath
-    ENV["CODEX_HOME"] = (testpath/"codex-home").to_s
     # The helper sanitizes child environments, so bypass Homebrew's internal Git shim.
     ENV["AUTOREVIEW_GIT"] = (formula_opt_bin("git")/"git").to_s
-    # Codex preparation requires the OS-private temp root on macOS.
-    ENV["TMPDIR"] = shell_output("/usr/bin/getconf DARWIN_USER_TEMP_DIR").strip if OS.mac?
     (testpath/"repo").mkpath
     cd testpath/"repo" do
       system "git", "init", "--quiet"
@@ -59,11 +60,11 @@ class Autoreview < Formula
       system "git", "add", "example file.txt"
       system "git", "-c", "user.name=Package Test", "-c", "user.email=test@example.test",
              "commit", "--quiet", "--no-gpg-sign", "-m", "Packaging fixture"
-      output = shell_output("#{bin}/autoreview --mode commit --commit HEAD --engine codex " \
-                            "--codex-bin #{testpath}/engine --dry-run --max-review-passes 1 2>&1")
+      output = shell_output("#{bin}/autoreview --mode commit --commit HEAD --engine claude " \
+                            "--claude-bin #{testpath}/engine --dry-run --max-review-passes 1 2>&1")
       assert_match "bundle: constructible", output
       assert_match "prompt: OK", output
-      assert_match(/engine check: codex .* OK/, output)
+      assert_match(/engine check: claude .* OK/, output)
     end
   end
 end
