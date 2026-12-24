@@ -6,12 +6,14 @@ on:
       - Formula/autoreview.rb
       - .github/workflows/autoreview-smoke.yml
       - tests/smoke_autoreview.sh
+      - tests/verify_autoreview_archive.rb
   push:
     branches: [main]
     paths:
       - Formula/autoreview.rb
       - .github/workflows/autoreview-smoke.yml
       - tests/smoke_autoreview.sh
+      - tests/verify_autoreview_archive.rb
 
 permissions:
   contents: read

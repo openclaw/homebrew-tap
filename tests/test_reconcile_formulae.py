@@ -119,6 +119,20 @@ class ReconcileFormulaeTest(unittest.TestCase):
         (root / "Formula" / "example.rb").write_text(text)
         return directory, root
 
+    def test_reconciles_hyphenated_x64_archives_on_both_platforms(self) -> None:
+        text = formula_text()
+        for platform in ("darwin", "linux"):
+            text = text.replace(platform + "_amd64", platform + "-x64")
+            text = text.replace(platform + "_arm64", platform + "-arm64")
+        directory, root = self.make_tap(text)
+        self.addCleanup(directory.cleanup)
+        info = reconcile_formulae.parse_formula(root / "Formula" / "example.rb")
+        self.assertIn("example_v{version}_{target}.tar.gz", info.update_options)
+        self.assertEqual(info.update_options[-1].split(","), [
+            "darwin_amd64=darwin-x64", "darwin_arm64=darwin-arm64",
+            "linux_amd64=linux-x64", "linux_arm64=linux-arm64",
+        ])
+
     def test_semver_orders_prereleases_and_ignores_build_metadata(self) -> None:
         stable = reconcile_formulae.parse_semver("v1.2.3")
         prerelease = reconcile_formulae.parse_semver("1.2.3-rc.1")

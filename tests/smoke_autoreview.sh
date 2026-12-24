@@ -27,24 +27,7 @@ brew test "$formula"
 installed="$(brew --prefix "$formula")"
 archive="$(brew --cache "$formula")"
 # Homebrew verifies the pinned archive checksum; compare every installed skill byte.
-python3 - "$archive" "$installed" <<'PYTHON'
-import hashlib
-import pathlib
-import sys
-import tarfile
-
-archive, installed = map(pathlib.Path, sys.argv[1:])
-expected = {}
-with tarfile.open(archive, "r:gz") as source:
-    for entry in source:
-        parts = pathlib.PurePosixPath(entry.name).parts
-        if len(parts) > 3 and parts[1:3] == ("skills", "autoreview") and entry.isfile():
-            expected["/".join(parts[3:])] = source.extractfile(entry).read()
-skill = installed / "libexec/skills/autoreview"
-actual = {str(p.relative_to(skill)): p.read_bytes() for p in skill.rglob("*") if p.is_file()}
-assert expected and actual == expected, "installed skill differs from published archive"
-print(f"PASS installed source provenance: {len(actual)} files, archive SHA256 {hashlib.sha256(archive.read_bytes()).hexdigest()}")
-PYTHON
+brew ruby tests/verify_autoreview_archive.rb "$archive" "$installed/libexec/skills/autoreview"
 
 before="$("$installed/bin/autoreview" --version)"
 brew reinstall --build-from-source "$formula"
