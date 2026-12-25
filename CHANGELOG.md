@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Schedule routine GitHub Actions updates weekly with a seven-day cooldown.
+
 - Reject blank reconciliation and update options before scanning or writing formulae. Use `*` for an all-formula manual dispatch.
 - Trust the checked-out OCM formula on disposable Homebrew 7 runners and document the per-formula trust step.
 
