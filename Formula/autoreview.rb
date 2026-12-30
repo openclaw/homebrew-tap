@@ -4,8 +4,8 @@
 class Autoreview < Formula
   desc "Structured code review with local AI command-line tools"
   homepage "https://github.com/openclaw/agent-skills"
-  url "https://github.com/openclaw/agent-skills/releases/download/v0.12.0/source-0.12.0.tar.gz"
-  sha256 "b1d094e9824bc3acca4895b025bab0d3d9255b2dadabae4429b760b537b6db5b"
+  url "https://github.com/openclaw/agent-skills/releases/download/v0.13.0/source-0.13.0.tar.gz"
+  sha256 "d53b0ebfd3a6578ce58e9e3a5ce4c49587ec7f56df74f46654ec9b6c9433ff15"
   license "MIT"
 
   depends_on "git"
